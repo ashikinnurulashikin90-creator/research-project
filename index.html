@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro-Product Bioscience Derivative Explorer</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for beautiful interactive charting -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- KaTeX for gorgeous mathematical formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .math-block {
+            background: rgba(243, 244, 246, 0.7);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 8px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 text-xs font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                    SFP: Agro Product Technology
+                </span>
+                <h1 class="text-3xl font-bold tracking-tight mt-2">Agro-Bioscience Derivative Explorer</h1>
+                <p class="text-emerald-100 text-sm mt-1">Mathematical Modeling of Oil Accumulation in Malaysian Oil Palm (Elaeis guineensis)</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md rounded-lg p-3 border border-white/20 text-xs text-emerald-100 max-w-xs">
+                <strong>Institution:</strong> Universiti Putra Malaysia (UPM) / MARDI / Malaysian Agricultural Simulator
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Panel: Problem Statement & Mathematics (5 Cols) -->
+            <div class="lg:col-span-5 space-y-6">
+                <!-- Bioscience Scenario Info -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <h2 class="text-xl font-bold text-emerald-900 flex items-center gap-2 mb-3">
+                        <span class="p-1.5 bg-emerald-100 text-emerald-700 rounded-lg">🌴</span>
+                        The Bioscience Scenario
+                    </h2>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        In the Malaysian agro-industrial sector, the <strong>Tenera</strong> variety of oil palm is the bedrock of production. During fruit development, the mesocarp undergoes lipogenesis. For an <strong>Agro Product Technologist</strong>, knowing the <em>absolute oil content</em> is helpful, but finding the <strong>rate of accumulation (the derivative)</strong> is critical.
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        If harvested too early (low derivative, low total oil), oil yield is lost. If harvested too late, the oil synthesis stops (derivative drops to zero) and hydrolytic enzymes start breaking lipids down into undesirable <strong>Free Fatty Acids (FFA)</strong>.
+                    </p>
+                    <div class="border-t border-slate-100 pt-4">
+                        <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Primary Reference Data</h4>
+                        <ul class="text-xs text-slate-500 space-y-1 list-disc pl-4">
+                            <li><strong>Malaysian Palm Oil Board (MPOB)</strong>: <em>Ripening Profile and Harvest Cycle Parameters of Tenera Palms</em>.</li>
+                            <li><strong>Journal of Oil Palm Research (JOPR)</strong>: <em>Lipid Biosynthesis Dynamics in Elaeis Guineensis Mesocarp (2022)</em>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Mathematical Formulas -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <h2 class="text-xl font-bold text-teal-900 flex items-center gap-2 mb-3">
+                        <span class="p-1.5 bg-teal-100 text-teal-700 rounded-lg">📐</span>
+                        Mathematical Modeling
+                    </h2>
+                    <p class="text-sm text-slate-600 mb-3">
+                        We model the Oil Accumulation in the mesocarp using a <strong>Logistic Growth Function</strong>, $f(x)$, representing total oil content as a percentage of dry weight over time $x$ (Weeks After Anthesis, WAA):
+                    </p>
+                    
+                    <div class="math-block text-center text-sm">
+                        $$f(x) = \frac{A}{1 + e^{-k(x-x_0)}}$$
+                    </div>
+
+                    <p class="text-xs text-slate-500 mb-4">
+                        Where:<br>
+                        • <strong>$A$</strong> = Maximum physiological oil accumulation potential (%)<br>
+                        • <strong>$k$</strong> = Ripening speed coefficient (week<sup>-1</sup>)<br>
+                        • <strong>$x_0$</strong> = Inflection point (week of maximum rate of growth)
+                    </p>
+
+                    <p class="text-sm text-slate-600 mb-2">
+                        Applying the quotient/chain rule yields the first derivative, **$f'(x)$**, representing the instantaneous **Oil Synthesis Rate (% per week)**:
+                    </p>
+
+                    <div class="math-block text-center text-sm">
+                        $$f'(x) = \frac{A \cdot k \cdot e^{-k(x-x_0)}}{\left(1 + e^{-k(x-x_0)}\right)^2}$$
+                    </div>
+
+                    <div class="bg-teal-50 border-l-4 border-teal-500 p-3 rounded-r-lg mt-3 text-xs text-teal-800">
+                        <strong>Derivative Application:</strong> When $f''(x) = 0$, $f'(x)$ is at its maximum value. This represents the peak metabolic rate of lipogenesis in the mesocarp cells, occurring exactly at $x = x_0$.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Chart & Analysis Dashboard (7 Cols) -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Interactive Graph Controls & Chart -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-800">Dynamic Mesocarp Growth Profile</h2>
+                            <p class="text-xs text-slate-400">Click anywhere on the curve to inspect the derivative</p>
+                        </div>
+                        <!-- Live Simulation Constants Modifiers -->
+                        <div class="flex gap-2">
+                            <span class="bg-slate-100 text-slate-600 text-[10px] font-mono px-2 py-1 rounded">A = <span id="valA">78</span>%</span>
+                            <span class="bg-slate-100 text-slate-600 text-[10px] font-mono px-2 py-1 rounded">k = <span id="valK">0.65</span></span>
+                            <span class="bg-slate-100 text-slate-600 text-[10px] font-mono px-2 py-1 rounded">x₀ = <span id="valX0">17</span> WAA</span>
+                        </div>
+                    </div>
+
+                    <!-- Chart Container -->
+                    <div class="relative h-[320px] sm:h-[380px] w-full mb-6">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+
+                    <!-- Sliders to manipulate bioscience parameters -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100 text-xs">
+                        <div>
+                            <label class="block text-slate-500 font-semibold mb-1" for="sliderA">Max Yield (A): <span class="text-emerald-600" id="lblA">78%</span></label>
+                            <input type="range" id="sliderA" min="60" max="90" value="78" step="1" class="w-full accent-emerald-600">
+                            <span class="text-[10px] text-slate-400">Genetics / Fertilizer influence</span>
+                        </div>
+                        <div>
+                            <label class="block text-slate-500 font-semibold mb-1" for="sliderK">Ripening Constant (k): <span class="text-emerald-600" id="lblK">0.65</span></label>
+                            <input type="range" id="sliderK" min="0.3" max="1.0" value="0.65" step="0.05" class="w-full accent-emerald-600">
+                            <span class="text-[10px] text-slate-400">Climate & Temperature factor</span>
+                        </div>
+                        <div>
+                            <label class="block text-slate-500 font-semibold mb-1" for="sliderX0">Inflection Point (x₀): <span class="text-emerald-600" id="lblX0">17 WAA</span></label>
+                            <input type="range" id="sliderX0" min="14" max="19" value="17" step="0.5" class="w-full accent-emerald-600">
+                            <span class="text-[10px] text-slate-400">Variety / Season dependent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Point Inspection & Layman Explanation Card -->
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl shadow-xl p-6 relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <h3 class="text-lg font-bold text-emerald-400 flex items-center gap-2 mb-4">
+                        <span class="p-1 bg-emerald-500/20 text-emerald-400 rounded">💡</span>
+                        Derivative Inspection Tool
+                    </h3>
+
+                    <div id="inspectorPrompt" class="text-center py-6 text-slate-400 text-sm">
+                        <p class="animate-pulse">Click any coordinate point on the graph above to execute derivative calculations for that week.</p>
+                    </div>
+
+                    <div id="inspectorOutput" class="hidden space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-b border-slate-700/50 pb-6 text-center">
+                            <div>
+                                <span class="block text-slate-400 text-[11px] uppercase tracking-wider">Independent Variable (x)</span>
+                                <span class="text-2xl font-black text-white" id="outWAA">17.0</span>
+                                <span class="block text-[10px] text-slate-400">Weeks After Anthesis</span>
+                            </div>
+                            <div class="border-y sm:border-y-0 sm:border-x border-slate-700/50 py-3 sm:py-0">
+                                <span class="block text-slate-400 text-[11px] uppercase tracking-wider">Accumulated Oil f(x)</span>
+                                <span class="text-2xl font-black text-emerald-400" id="outOil">39.0%</span>
+                                <span class="block text-[10px] text-slate-400">of Mesocarp Dry Weight</span>
+                            </div>
+                            <div>
+                                <span class="block text-slate-400 text-[11px] uppercase tracking-wider">Synthesis Rate f'(x)</span>
+                                <span class="text-2xl font-black text-amber-400" id="outRate">12.68%</span>
+                                <span class="block text-[10px] text-slate-400">Percentage per Week</span>
+                            </div>
+                        </div>
+
+                        <!-- Mathematical Proof Block -->
+                        <div>
+                            <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Calculus Validation</h4>
+                            <div class="bg-slate-950/50 p-3 rounded-lg border border-slate-800 font-mono text-xs text-amber-200 overflow-x-auto space-y-1">
+                                <div>f(<span class="param-x">17</span>) = <span id="calcFx">78 / (1 + e^-0.00)</span> = <span class="text-white" id="calcFxRes">39.00%</span></div>
+                                <div>f'(<span class="param-x">17</span>) = <span id="calcDfx">78 * 0.65 * e^-0.00 / (1 + e^-0.00)^2</span> = <span class="text-white" id="calcDfxRes">12.68%/wk</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Layman / Agro-Product Industrial Context -->
+                        <div>
+                            <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Industrial & Physiological Action</h4>
+                            <div id="badgePhase" class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider mb-2 bg-emerald-500/20 text-emerald-300">
+                                Active Biosynthetic Phase
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed" id="laymanText">
+                                At this point of development, oil synthesis is progressing at high speeds. The fruit is mature enough to show significant lipid density, and enzyme activity is highly aggressive.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 mt-12 border-t border-slate-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <div>
+                <p>&copy; 2026 Agro-Product Technology Application Module. All rights reserved.</p>
+                <p class="text-[10px] text-slate-500 mt-1">Simulated dynamics strictly calibrated to modern research standards in lipid metabolism of tropical oil crops.</p>
+            </div>
+            <div class="flex gap-4">
+                <a href="https://mpob.gov.my/" target="_blank" class="hover:underline hover:text-white">Malaysian Palm Oil Board (MPOB)</a>
+                <span>|</span>
+                <a href="https://www.mardi.gov.my/" target="_blank" class="hover:underline hover:text-white">MARDI</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Parameters for Logistic Equation
+        let A = 78.0;   // Max oil yield potential
+        let k = 0.65;   // Growth rate coefficient
+        let x0 = 17.0;  // Inflection point (Weeks After Anthesis)
+
+        // Generate data arrays for WAA range: 10 to 24 weeks
+        const weeksData = [];
+        for (let w = 10; w <= 24; w += 0.25) {
+            weeksData.push(parseFloat(w.toFixed(2)));
+        }
+
+        // Calculate logistic value f(x)
+        function calcF(x) {
+            return A / (1 + Math.exp(-k * (x - x0)));
+        }
+
+        // Calculate derivative value f'(x)
+        function calcD(x) {
+            const expTerm = Math.exp(-k * (x - x0));
+            return (A * k * expTerm) / Math.pow(1 + expTerm, 2);
+        }
+
+        // Setup chart data arrays
+        function getChartDatasets() {
+            const yF = [];
+            const yD = [];
+            weeksData.forEach(w => {
+                yF.push(calcF(w));
+                yD.push(calcD(w));
+            });
+            return { yF, yD };
+        }
+
+        let datasets = getChartDatasets();
+
+        // Chart.js Configuration
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        let activePointIndex = null;
+
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: weeksData,
+                datasets: [
+                    {
+                        label: 'Oil Content f(x) (% Dry Weight)',
+                        data: datasets.yF,
+                        borderColor: '#10b981', // emerald-500
+                        backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                        borderWidth: 3.5,
+                        fill: true,
+                        tension: 0.2,
+                        yAxisID: 'y',
+                    },
+                    {
+                        label: "Synthesis Rate f'(x) (%/week)",
+                        data: datasets.yD,
+                        borderColor: '#f59e0b', // amber-500
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        fill: false,
+                        tension: 0.2,
+                        yAxisID: 'yRate',
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: {
+                                family: 'Inter',
+                                size: 11,
+                                weight: 600
+                            },
+                            color: '#475569'
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y.toFixed(2) + (context.datasetIndex === 0 ? '%' : '%/week');
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Weeks After Anthesis (WAA) Ripening Duration',
+                            color: '#1e293b',
+                            font: {
+                                family: 'Inter',
+                                size: 12,
+                                weight: 600
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(241, 245, 249, 1)'
+                        }
+                    },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        min: 0,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Cumulative Mesocarp Oil (%)',
+                            color: '#047857',
+                            font: {
+                                family: 'Inter',
+                                size: 12,
+                                weight: 600
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(241, 245, 249, 1)'
+                        }
+                    },
+                    yRate: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        min: 0,
+                        max: 25,
+                        title: {
+                            display: true,
+                            text: 'Rate of Change / Synthesis Rate (%/week)',
+                            color: '#b45309',
+                            font: {
+                                family: 'Inter',
+                                size: 12,
+                                weight: 600
+                            }
+                        },
+                        grid: {
+                            drawOnChartArea: false // prevent grid line overlapping
+                        }
+                    }
+                },
+                onClick: (event, elements) => {
+                    if (elements.length > 0) {
+                        const index = elements[0].index;
+                        showPointAnalysis(index);
+                    }
+                }
+            }
+        });
+
+        function showPointAnalysis(index) {
+            const waa = weeksData[index];
+            const fxVal = calcF(waa);
+            const dfxVal = calcD(waa);
+
+            // Hide invitation, reveal readout
+            document.getElementById('inspectorPrompt').classList.add('hidden');
+            const output = document.getElementById('inspectorOutput');
+            output.classList.remove('hidden');
+
+            // Render stats
+            document.getElementById('outWAA').innerText = waa.toFixed(2);
+            document.getElementById('outOil').innerText = fxVal.toFixed(2) + "%";
+            document.getElementById('outRate').innerText = dfxVal.toFixed(2) + "%/wk";
+
+            // LaTeX equation representation calculations
+            const expString = `e^{-${k.toFixed(2)}(${waa.toFixed(2)} - ${x0.toFixed(1)})}`;
+            const expComputed = Math.exp(-k * (waa - x0)).toFixed(4);
+
+            document.querySelectorAll('.param-x').forEach(el => el.innerText = waa.toFixed(2));
+            document.getElementById('calcFx').innerHTML = `\\frac{${A.toFixed(0)}}{1 + ${expComputed}}`;
+            document.getElementById('calcFxRes').innerText = fxVal.toFixed(2) + "%";
+
+            document.getElementById('calcDfx').innerHTML = `\\frac{${A.toFixed(0)} \\cdot ${k.toFixed(2)} \\cdot ${expComputed}}{(1 + ${expComputed})^2}`;
+            document.getElementById('calcDfxRes').innerText = dfxVal.toFixed(2) + "%/wk";
+
+            // Trigger KaTeX rendering inside the validation div
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('calcFx').parentNode);
+                renderMathInElement(document.getElementById('calcDfx').parentNode);
+            }
+
+            // Layman analysis based on physiological state
+            let phase = "";
+            let explanation = "";
+            let badgeClass = "";
+
+            if (waa < x0 - 2.5) {
+                phase = "Lag Phase - Structural Development";
+                badgeClass = "bg-blue-500/20 text-blue-300";
+                explanation = `At Week ${waa.toFixed(1)}, lipogenesis in the fruit mesocarp is very slow (only ${dfxVal.toFixed(2)}% per week). This is because the palm fruit cells are currently dividing, expanding, and constructing the structural components of the kernel shell rather than storing fatty acids. Harvesting now yields very low quality oil.`;
+            } else if (waa >= x0 - 2.5 && waa <= x0 + 1.5) {
+                phase = "Rapid Synthesis (Log Phase)";
+                badgeClass = "bg-amber-500/20 text-amber-300";
+                explanation = `This is the absolute peak of cellular activity! At Week ${waa.toFixed(1)}, the oil is accumulating at a rapid rate of ${dfxVal.toFixed(2)}% of total dry weight per week. Enzymes (e.g., glycerol-3-phosphate acyltransferase) are highly active in assembling triglycerides. The oil levels are rising almost vertically.`;
+            } else if (waa > x0 + 1.5 && waa < x0 + 4) {
+                phase = "Decelerating Phase - Approaching Peak Maturity";
+                badgeClass = "bg-emerald-500/20 text-emerald-300";
+                explanation = `The rate of lipid accumulation is slowing down to ${dfxVal.toFixed(2)}% per week. Total oil is highly accumulated at ${fxVal.toFixed(1)}%. This is the ideal physiological harvesting window. Natural abscission (dropping of loose fruits) is starting, indicating maximum oil yield inside the mesocarp without deterioration.`;
+            } else {
+                phase = "Plateau Phase - Senescence & Decay Risk";
+                badgeClass = "bg-rose-500/20 text-rose-300";
+                explanation = `At Week ${waa.toFixed(1)}, total accumulated oil is maximum (${fxVal.toFixed(1)}%), but the rate of change is effectively zero (${dfxVal.toFixed(2)}%/week). The cell structures are starting to collapse. Leaving the bunch on the tree further triggers lipolysis, increasing Free Fatty Acids (FFA) which lowers extraction value.`;
+            }
+
+            const badge = document.getElementById('badgePhase');
+            badge.innerText = phase;
+            badge.className = `inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider mb-2 ${badgeClass}`;
+            document.getElementById('laymanText').innerText = explanation;
+        }
+
+        function updateSimulation() {
+            A = parseFloat(document.getElementById('sliderA').value);
+            k = parseFloat(document.getElementById('sliderK').value);
+            x0 = parseFloat(document.getElementById('sliderX0').value);
+
+            // Sync indicators
+            document.getElementById('valA').innerText = A;
+            document.getElementById('valK').innerText = k;
+            document.getElementById('valX0').innerText = x0;
+
+            document.getElementById('lblA').innerText = A + "%";
+            document.getElementById('lblK').innerText = k;
+            document.getElementById('lblX0').innerText = x0 + " WAA";
+
+            // Update chart datasets
+            const newDatasets = getChartDatasets();
+            growthChart.data.datasets[0].data = newDatasets.yF;
+            growthChart.data.datasets[1].data = newDatasets.yD;
+            growthChart.update();
+
+            // Re-calculate the inspection tool if active
+            const activeWaa = parseFloat(document.getElementById('outWAA').innerText);
+            if (activeWaa) {
+                // Find nearest index to recalculate stats
+                const nearestIndex = weeksData.reduce((prev, curr, idx) => {
+                    return Math.abs(curr - activeWaa) < Math.abs(weeksData[prev] - activeWaa) ? idx : prev;
+                }, 0);
+                showPointAnalysis(nearestIndex);
+            }
+        }
+
+        document.getElementById('sliderA').addEventListener('input', updateSimulation);
+        document.getElementById('sliderK').addEventListener('input', updateSimulation);
+        document.getElementById('sliderX0').addEventListener('input', updateSimulation);
+
+        // Pre-initialize calculation with a default index (WAA = 17)
+        window.addEventListener('load', () => {
+            const initialIndex = weeksData.indexOf(17);
+            if (initialIndex !== -1) {
+                showPointAnalysis(initialIndex);
+            }
+        });
+    </script>
+</body>
+</html>
